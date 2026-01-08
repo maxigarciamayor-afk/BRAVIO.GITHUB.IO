@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bravío Marisquería - Reservaciones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A962;
+            --gold-light: #D4BC7C;
+            --dark-bg: #0A0A0A;
+            --dark-card: #111111;
+            --dark-border: #1E1E1E;
+            --cream: #F5EFE0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            background-color: var(--dark-bg);
+            color: var(--cream);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fondo decorativo con ondas marinas */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(201, 169, 98, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 0% 100%, rgba(201, 169, 98, 0.05) 0%, transparent 40%),
+                radial-gradient(ellipse at 100% 100%, rgba(201, 169, 98, 0.05) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 20px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            margin-bottom: 10px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .logo {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 30px rgba(201, 169, 98, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(201, 169, 98, 0.5);
+        }
+
+        .restaurant-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            text-shadow: 0 2px 20px rgba(201, 169, 98, 0.3);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            margin-top: 5px;
+            opacity: 0.8;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        /* Decoración de olas */
+        .wave-divider {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .wave {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            border-radius: 2px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 0 auto 30px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .form-card {
+            background: linear-gradient(145deg, var(--dark-card), #0D0D0D);
+            border: 1px solid var(--dark-border);
+            border-radius: 16px;
+            padding: 30px 25px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 1px rgba(201, 169, 98, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--cream);
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 16px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            border-radius: 8px;
+            color: var(--cream);
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(201, 169, 98, 0.05);
+            box-shadow: 0 0 20px rgba(201, 169, 98, 0.1);
+        }
+
+        input::placeholder {
+            color: rgba(245, 239, 224, 0.3);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23C9A962' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        select option {
+            background: var(--dark-card);
+            color: var(--cream);
+            padding: 10px;
+        }
+
+        .btn-reservar {
+            width: 100%;
+            padding: 16px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--gold), #B8963F);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-reservar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-reservar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.3);
+        }
+
+        .btn-reservar:hover::before {
+            left: 100%;
+        }
+
+        .btn-reservar:active {
+            transform: translateY(0);
+        }
+
+        /* Decoración de camarón */
+        .shrimp-icon {
+            position: absolute;
+            opacity: 0.03;
+            font-size: 200px;
+            bottom: -50px;
+            right: -50px;
+            transform: rotate(-20deg);
+            pointer-events: none;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(201, 169, 98, 0.4);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px 15px 15px;
+            }
+
+            .logo {
+                width: 130px;
+                height: 130px;
+            }
+
+            .restaurant-title {
+                font-size: 1.6rem;
+                letter-spacing: 2px;
+            }
+
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            .form-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-container">
+        <img src="https://pfst.cf2.poecdn.net/base/image/6aba6f9c096909929f008529ef706c1c6a1fcc1a6d4cd92b6d06309d5bda58cc?w=556&h=535" alt="Bravío Marisquería Logo" class="logo">
+    </div>
+    <h1 class="restaurant-title">Bravío Marisquería</h1>
+    <p class="subtitle">Restaurant</p>
+    <div class="wave-divider">
+        <span class="wave"></span>
+        <span class="wave"></span>
+        <span class="wave"></span>
+    </div>
+</header>
+
+<div class="container">
+    <div class="form-card">
+        <h2 class="form-title">Reserva Tu Mesa</h2>
+        <form id="reservationForm">
+            <div class="form-group">
+                <label for="name">Nombre y Apellido</label>
+                <input type="text" id="name" name="name" placeholder="Ingrese su nombre completo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Teléfono</label>
+                <input type="tel" id="phone" name="phone" placeholder="Ej: +54 9 291 5054037" required>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Fecha de Reserva</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Horario</label>
+                <input type="time" id="time" name="time" required>
+            </div>
+
+            <div class="form-group">
+                <label for="guests">Cantidad de Comensales</label>
+                <select id="guests" name="guests" required>
+                    <option value="" disabled selected>Seleccione cantidad</option>
+                    <option value="1">1 persona</option>
+                    <option value="2">2 personas</option>
+                    <option value="3">3 personas</option>
+                    <option value="4">4 personas</option>
+                    <option value="5">5 personas</option>
+                    <option value="6">6 personas</option>
+                    <option value="7">7 personas</option>
+                    <option value="8">8 personas</option>
+                    <option value="9">9 personas</option>
+                    <option value="10">10 personas</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-reservar">Reservar Ahora</button>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    🦐 Bravío Marisquería 🦐
+</footer>
+
+<script>
+    // Establecer fecha mínima como hoy
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').setAttribute('min', today);
+
+    document.getElementById('reservationForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const date = document.getElementById('date').value;
+        const time = document.getElementById('time').value;
+        const guests = document.getElementById('guests').value;
+
+        // Formatear la fecha para mejor legibilidad
+        const dateObj = new Date(date + 'T00:00:00');
+        const formattedDate = dateObj.toLocaleDateString('es-AR', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        const message = `🦐 *RESERVA BRAVÍO MARISQUERÍA* 🦐\n\n` +
+            `👤 *Nombre:* ${name}\n` +
+            `📞 *Teléfono:* ${phone}\n` +
+            `📅 *Fecha:* ${formattedDate}\n` +
+            `🕐 *Horario:* ${time}\n` +
+            `👥 *Comensales:* ${guests} persona${guests > 1 ? 's' : ''}\n\n` +
+            `¡Gracias por elegirnos!`;
+
+        const whatsappUrl = `https://wa.me/5492915054037?text=${encodeURIComponent(message)}`;
+
+        window.open(whatsappUrl, '_blank');
+    });
+</script>
+
+</body>
+</html>
+
