@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bravío Marisquería – Reservas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="card">
+
+      <!-- LOGO -->
+      <div class="logo-container">
+        <img src="logo.png" alt="Bravío Marisquería Logo">
+      </div>
+
+      <h2>Reserva Tu Mesa</h2>
+
+      <label>Nombre y Apellido</label>
+      <input id="name" type="text" placeholder="Ingrese su nombre completo">
+
+      <label>Teléfono</label>
+      <input id="phone" type="tel" placeholder="Ej: +54 9 291 5054037">
+
+      <label>Fecha de Reserva</label>
+      <input id="date" type="date">
+
+      <label>Horario</label>
+      <input id="time" type="time">
+
+      <label>Cantidad de Personas</label>
+      <input id="people" type="number" min="1" placeholder="Ej: 2">
+
+      <label>Observaciones</label>
+      <textarea id="notes" rows="3" placeholder="Alergias, cumpleaños, terraza, etc."></textarea>
+
+      <button onclick="sendWhatsApp()">Reservar por WhatsApp</button>
+
+      <p class="hint">Nuestro equipo confirmará tu reserva por WhatsApp.</p>
+
+      <!-- QR -->
+      <div class="qr-box">
+        <p>Escaneá para reservar</p>
+        <img id="qr" alt="QR de reservas">
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
